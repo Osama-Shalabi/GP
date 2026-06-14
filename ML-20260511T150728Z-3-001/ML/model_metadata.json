@@ -1,0 +1,184 @@
+{
+  "evaluation": {
+    "score_column": "insider_risk_score_v3",
+    "gt_strict_days": 59,
+    "gt_actor_days": 409,
+    "prevalence_strict": 0.000174,
+    "day_level_roc_auc": 0.9337,
+    "day_level_pr_auc": 0.0016,
+    "user_level_roc_auc": 0.8622,
+    "optimal_threshold": 0.7368,
+    "precision_at_optimal": 0.0031,
+    "recall_at_optimal": 0.1017,
+    "f1_at_optimal": 0.0061,
+    "tp": 6,
+    "fp": 1905,
+    "tn": 336889,
+    "fn": 53,
+    "n_actors_in_dataset": 2,
+    "total_users": 1000,
+    "actor_ranks": {
+      "JCE0258": 225,
+      "RCW0822": 53
+    },
+    "top_n_results": [
+      {
+        "top_n": 5,
+        "caught": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "top_n": 10,
+        "caught": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "top_n": 20,
+        "caught": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "top_n": 30,
+        "caught": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "top_n": 50,
+        "caught": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "top_n": 75,
+        "caught": 1,
+        "precision": 0.013333333333333334,
+        "recall": 0.5,
+        "f1": 0.025974025974025976
+      },
+      {
+        "top_n": 100,
+        "caught": 1,
+        "precision": 0.01,
+        "recall": 0.5,
+        "f1": 0.0196078431372549
+      },
+      {
+        "top_n": 150,
+        "caught": 1,
+        "precision": 0.006666666666666667,
+        "recall": 0.5,
+        "f1": 0.013157894736842105
+      },
+      {
+        "top_n": 200,
+        "caught": 1,
+        "precision": 0.005,
+        "recall": 0.5,
+        "f1": 0.009900990099009901
+      },
+      {
+        "top_n": 300,
+        "caught": 2,
+        "precision": 0.006666666666666667,
+        "recall": 1.0,
+        "f1": 0.013245033112582783
+      },
+      {
+        "top_n": 500,
+        "caught": 2,
+        "precision": 0.004,
+        "recall": 1.0,
+        "f1": 0.00796812749003984
+      }
+    ],
+    "plots_saved": [
+      "eval_1_roc_curves.png",
+      "eval_2_pr_curves.png",
+      "eval_3_threshold_sweep.png",
+      "eval_4_confusion_matrix.png",
+      "eval_5_score_distributions.png",
+      "eval_6_user_level.png"
+    ]
+  },
+  "ensemble_v2": {
+    "if_weight": 0.30000000000000004,
+    "lof_weight": 0.7,
+    "smart_threshold": 0.5474238294864638,
+    "f1_threshold": 0.4128256513026052,
+    "roc_auc_new": 0.9601,
+    "tp": 7,
+    "fp": 3307,
+    "fn": 52,
+    "tn": 335487,
+    "recall": 0.1186,
+    "precision": 0.0021,
+    "chosen_threshold": 0.4128256513026052,
+    "threshold_rationale": "F1-optimal \u2014 maximises recall, UEBA cost asymmetry favours catching threats over minimising false alarms",
+    "tp_chosen": 41,
+    "fn_chosen": 18,
+    "fp_chosen": 16119,
+    "recall_chosen": 0.6949
+  },
+  "lof_model": {
+    "algorithm": "LocalOutlierFactor",
+    "novelty": true,
+    "n_neighbors": 20,
+    "contamination": 0.12,
+    "metric": "euclidean",
+    "can_score_new_data": true,
+    "scoring_method": "lof.score_samples(X_new_scaled)",
+    "normalization": {
+      "raw_min": 0.8738461557272383,
+      "raw_max": 10579299.226104151,
+      "formula": "clip((-raw - lof_raw_min) / (lof_raw_max - lof_raw_min), 0, 1)"
+    },
+    "retrain_timestamp": "2026-04-19T18:52:43.398429Z",
+    "retrain_reason": "novelty=False cannot score unseen data; retrained with novelty=True"
+  },
+  "ensemble": {
+    "if_weight": 0.3,
+    "lof_weight": 0.7,
+    "formula": "ensemble = if_weight * if_norm + lof_weight * lof_norm",
+    "new_data_scoring": "X_scaled = scaler.transform(X)  |  if_norm = clip((-if_model.score_samples(X_scaled) - IF_MIN)/(IF_MAX-IF_MIN),0,1)  |  lof_norm = clip((-lof_model.score_samples(X_scaled) - LOF_MIN)/(LOF_MAX-LOF_MIN),0,1)  |  score = 0.30*if_norm + 0.70*lof_norm"
+  },
+  "final_evaluation": {
+    "model": "Ensemble IF v2 + LOF",
+    "threshold": 0.4128256513026052,
+    "strategy": "F1-optimal",
+    "timestamp": "2026-04-20T14:26:13.779435Z",
+    "roc_auc": 0.9601,
+    "pr_auc": 0.0021,
+    "recall": 0.6949,
+    "precision": 0.0025,
+    "f1": 0.0051,
+    "tp": 41,
+    "fp": 16119,
+    "fn": 18,
+    "tn": 322675,
+    "days_flagged": 16160,
+    "malicious_days": 59,
+    "total_user_days": 338853,
+    "prevalence": 0.000174,
+    "actor_ranks": {
+      "RCW0822": 56,
+      "JCE0258": 161
+    },
+    "plots": [
+      "eval_1_confusion_matrix.png",
+      "eval_2_roc_pr.png",
+      "eval_3_threshold_sweep.png",
+      "eval_4_score_distributions.png",
+      "eval_5_user_level.png",
+      "eval_6_risk_timeline.png"
+    ]
+  }
+}

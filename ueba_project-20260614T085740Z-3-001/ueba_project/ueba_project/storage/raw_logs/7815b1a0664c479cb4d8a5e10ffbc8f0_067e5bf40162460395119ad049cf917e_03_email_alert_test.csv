@@ -1,0 +1,23 @@
+user,date,to,activity,subject,size
+U777,2026-05-27 12:00:00,manager@company.com,Send,Daily update,500
+U100,2026-05-27 12:30:00,team@company.com,Send,Meeting notes,600
+U777,2026-05-28 12:00:00,manager@company.com,Send,Daily update,500
+U100,2026-05-28 12:30:00,team@company.com,Send,Meeting notes,600
+U777,2026-05-29 12:00:00,manager@company.com,Send,Daily update,500
+U100,2026-05-29 12:30:00,team@company.com,Send,Meeting notes,600
+U777,2026-05-30 12:00:00,manager@company.com,Send,Daily update,500
+U100,2026-05-30 12:30:00,team@company.com,Send,Meeting notes,600
+U777,2026-05-31 12:00:00,manager@company.com,Send,Daily update,500
+U100,2026-05-31 12:30:00,team@company.com,Send,Meeting notes,600
+U777,2026-06-01 00:30:00,attacker@gmail.com,Send Attachment,Confidential archive part 1,20000000
+U777,2026-06-01 01:31:00,dropbox.upload@proton.me,Send Attachment,Confidential archive part 2,25000000
+U777,2026-06-01 02:32:00,external@yahoo.com,Send Attachment,Confidential archive part 3,30000000
+U777,2026-06-01 23:33:00,personal@outlook.com,Send Attachment,Confidential archive part 4,35000000
+U777,2026-06-01 22:34:00,archive@protonmail.com,Send Attachment,Confidential archive part 5,40000000
+U777,2026-06-01 03:35:00,unknown@mail.com,Send Attachment,Confidential archive part 6,45000000
+U777,2026-06-02 00:30:00,attacker@gmail.com,Send Attachment,Confidential archive part 1,20000000
+U777,2026-06-02 01:31:00,dropbox.upload@proton.me,Send Attachment,Confidential archive part 2,25000000
+U777,2026-06-02 02:32:00,external@yahoo.com,Send Attachment,Confidential archive part 3,30000000
+U777,2026-06-02 23:33:00,personal@outlook.com,Send Attachment,Confidential archive part 4,35000000
+U777,2026-06-02 22:34:00,archive@protonmail.com,Send Attachment,Confidential archive part 5,40000000
+U777,2026-06-02 03:35:00,unknown@mail.com,Send Attachment,Confidential archive part 6,45000000

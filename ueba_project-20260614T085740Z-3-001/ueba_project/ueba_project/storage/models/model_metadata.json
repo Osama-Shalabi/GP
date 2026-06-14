@@ -1,0 +1,148 @@
+{
+  "model_name": "UEBA Ensemble v2 + T1 User-Relative Filter",
+  "version": "3.0.0",
+  "created_at": "2026-06-02T12:53:04.506063Z",
+  "dataset": "CERT Insider Threat Dataset r3.2",
+  "model_config": {
+    "isolation_forest": {
+      "n_estimators": 400,
+      "contamination": 0.12,
+      "max_features": 0.8,
+      "bootstrap": true,
+      "random_state": 42
+    },
+    "lof": {
+      "n_neighbors": 20,
+      "contamination": 0.12,
+      "metric": "euclidean"
+    },
+    "ensemble": {
+      "if_weight": 0.3,
+      "lof_weight": 0.7
+    },
+    "t1_filter": {
+      "k": 1.5,
+      "rule": "score >= global_thresh AND score > user_mean + k*user_std"
+    },
+    "global_threshold": 0.4128,
+    "feature_scaler": "StandardScaler",
+    "n_features": 54,
+    "rolling_window": "7D max"
+  },
+  "evaluation": {
+    "roc_auc": 0.9601,
+    "pr_auc": 0.0021,
+    "tp": 41,
+    "fp": 3767,
+    "fn": 18,
+    "tn": 335027,
+    "recall": 0.6949,
+    "precision": 0.0108,
+    "f1": 0.0212,
+    "days_flagged": 3808,
+    "malicious_days_total": 59,
+    "total_user_days": 338853,
+    "actor_ranks": {
+      "RCW0822": {
+        "rank": 56,
+        "top_pct": 5.6,
+        "score": 0.6244
+      },
+      "JCE0258": {
+        "rank": 161,
+        "top_pct": 16.1,
+        "score": 0.4928
+      }
+    }
+  },
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "description": "Isolation Forest v1 \u2014 baseline model",
+      "model": "IsolationForest(n_estimators=200, contamination=0.02)",
+      "features": "Original 40 features (logon, device, http, email, file + deviations)",
+      "threshold": "F1-optimal = 0.7368",
+      "results": {
+        "tp": 6,
+        "fp": 1906,
+        "fn": 53,
+        "recall": "10.2%",
+        "roc_auc": "0.9337"
+      },
+      "replaced_by": "v2.0.0 \u2014 contamination was too low, single model missed slow-burn patterns"
+    },
+    {
+      "version": "2.0.0",
+      "description": "Ensemble: IF v2 + LOF with extended cross-source features",
+      "changes": [
+        "7 cross-source co-occurrence features added: USB\u2227after-hours, USB\u2227sensitive-file, external-email\u2227attachment, job-search\u2227file-copy, triple-exfil-signal, lateral\u2227after-hours, exfil-pressure-index",
+        "IF retrained: n_estimators=400, contamination=0.12, bootstrap=True, max_features=0.8",
+        "LocalOutlierFactor added (n_neighbors=20, contamination=0.12) \u2014 different blind spots to IF",
+        "Ensemble blend weight grid-searched (IF=0.30, LOF=0.70) maximising ROC-AUC",
+        "Composite risk score: 0.45*spike + 0.30*drift + 0.15*slope + 0.10*raw",
+        "Threshold changed to F1-optimal = 0.4128 (recall-prioritised: FN cost >> FP cost)"
+      ],
+      "results": {
+        "tp": 41,
+        "fp": 16119,
+        "fn": 18,
+        "recall": "69.5%",
+        "roc_auc": "0.9601"
+      },
+      "why_better": "TP 6\u219241, FN 53\u219218, Recall 10.2%\u219269.5%, AUC 0.9337\u21920.9601",
+      "limitation": "FP increased from 1,906 to 16,119 \u2014 acceptable operationally but reduced by T1 filter in v3",
+      "replaced_by": "v3.0.0 \u2014 T1 user-relative filter added to reduce FP"
+    },
+    {
+      "version": "3.0.0",
+      "description": "Ensemble v2 + T1 user-relative alerting filter (CURRENT)",
+      "changes": [
+        "T1 filter applied on top of Model v2 \u2014 no model retraining",
+        "Rule: flag only if score >= 0.4128 (global) AND score > user_mean + 1.5 * user_std",
+        "k=1.5 chosen from sweep over k=[0.0, 0.3, 0.5, 0.8, 1.0, 1.5, 2.0]; k=1.5 maximises FP reduction while keeping recall >= 69.5%",
+        "k=2.0 was rejected \u2014 drops recall to 30.5% (too aggressive)",
+        "FP reduced from 16,119 \u2192 3,767 (76.6% reduction)",
+        "TP and recall fully preserved: actors RCW0822 and JCE0258 still flag during attack periods",
+        "Per-user threshold added to daily_user_profiles.csv and detection_alerts_output.csv"
+      ],
+      "results": {
+        "tp": 41,
+        "fp": 3767,
+        "fn": 18,
+        "tn": 335027,
+        "recall": "69.5%",
+        "roc_auc": "0.9601",
+        "days_flagged": 3808
+      },
+      "files_updated": [
+        "isolation_forest_model.joblib \u2014 overwritten (same model, confirmed)",
+        "lof_model.joblib \u2014 overwritten (same model, confirmed)",
+        "feature_scaler.joblib \u2014 overwritten (same scaler, confirmed)",
+        "ml_features_list.json \u2014 overwritten (same feature list)",
+        "scoring_config.json \u2014 UPDATED: t1_filter block added with k=1.5",
+        "daily_user_profiles.csv \u2014 UPDATED: usr_score_mean, usr_score_std, user_relative_thresh, is_alert_t1 columns added",
+        "detection_alerts_output.csv \u2014 REBUILT: now contains only T1-filtered alerts",
+        "mitre_mapping.json \u2014 unchanged",
+        "model_metadata.json \u2014 UPDATED: version 3.0.0, full changelog added"
+      ]
+    }
+  ],
+  "artifacts": {
+    "model_if": "isolation_forest_model.joblib",
+    "model_lof": "lof_model.joblib",
+    "scaler": "feature_scaler.joblib",
+    "features": "ml_features_list.json",
+    "scoring_config": "scoring_config.json",
+    "profiles": "daily_user_profiles.csv",
+    "alerts": "detection_alerts_output.csv",
+    "mitre": "mitre_mapping.json",
+    "metadata": "model_metadata.json",
+    "plots": [
+      "final_1_confusion_matrices.png",
+      "final_2_roc_pr.png",
+      "final_3_distributions.png",
+      "final_4_actor_verification.png",
+      "final_5_user_ranking.png"
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "model_type": "Ensemble: IsolationForest v2 + LocalOutlierFactor",
+  "if_weight": 0.3,
+  "lof_weight": 0.7,
+  "if_score_raw_min": 0.3125595136534262,
+  "if_score_raw_max": 0.7465660223241402,
+  "lof_score_raw_min": 0.9062564437924102,
+  "lof_score_raw_max": 8.239076171353357,
+  "global_threshold": 0.4128,
+  "t1_filter": {
+    "enabled": true,
+    "k": 1.5,
+    "rule": "flag only if score >= global_threshold AND score > user_mean + k * user_std",
+    "fp_reduction": "16,121 \u2192 3,767 (76.6% cut)",
+    "recall_preserved": 0.6949152542372882
+  },
+  "rolling_window_days": 7,
+  "rolling_aggregation": "max",
+  "severity_tiers": {
+    "CRITICAL": 0.85,
+    "HIGH": 0.7,
+    "MEDIUM": 0.4128,
+    "NORMAL": 0.0
+  },
+  "threshold_rationale": "F1-optimal + T1 user-relative filter. Maximises recall (FN cost >> FP cost in UEBA) while reducing FP 76.6% via personalised thresholding."
+}

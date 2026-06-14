@@ -1,0 +1,28 @@
+.DS_Store
+Thumbs.db
+
+# Python caches
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+.venv-windows/
+venv/
+env/
+
+# Local databases
+*.sqlite3
+*.db
+
+# Generated exports and local runtime artifacts
+storage/alert_exports/
+*.log
+
+# OS / editor
+.idea/
+.vscode/

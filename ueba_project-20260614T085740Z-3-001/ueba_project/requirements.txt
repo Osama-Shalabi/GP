@@ -1,0 +1,8 @@
+
+django==5.2
+djangorestframework==3.17.1
+django-cors-headers==4.9.0
+joblib==1.5.3
+numpy
+scikit-learn
+scipy

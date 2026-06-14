@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>UEBA Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="dashboard.css?v=2" />
+</head>
+<body>
+  <div class="dashboard-shell" id="dashboardShell">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-icon">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <defs>
+              <linearGradient id="sidebarShield" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#3d8cff"></stop>
+                <stop offset="100%" stop-color="#1f4ea8"></stop>
+              </linearGradient>
+            </defs>
+            <path d="M32 4L50 11V27C50 39.6 42.2 50.9 32 56C21.8 50.9 14 39.6 14 27V11L32 4Z" fill="url(#sidebarShield)"></path>
+            <path d="M32 8V52.1C24.6 47.8 19 38.7 19 27.4V14.5L32 8Z" fill="#2458c3"></path>
+          </svg>
+        </span>
+        <span class="brand-text">UEBA Dashboard</span>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Dashboard navigation">
+        <a class="nav-item" href="./overview.html" id="overviewNavLink">
+          <span class="icon-svg" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <rect x="3.5" y="4" width="7" height="7" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.7"></rect>
+              <rect x="13.5" y="4" width="7" height="4.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.7"></rect>
+              <rect x="13.5" y="11.5" width="7" height="8.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.7"></rect>
+              <rect x="3.5" y="14" width="7" height="6" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.7"></rect>
+            </svg>
+          </span>
+          <span>Dashboard</span>
+        </a>
+        <a class="nav-item active" href="./dashboard.html">
+          <span class="icon-svg" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M8 3.8h6l3.8 3.8v11a1.4 1.4 0 0 1-1.4 1.4H8a1.8 1.8 0 0 1-1.8-1.8V5.6A1.8 1.8 0 0 1 8 3.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></path>
+              <path d="M14 3.8v3.6h3.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></path>
+              <path d="M12 16.4V10.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
+              <path d="m9.6 12.6 2.4-2.4 2.4 2.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </span>
+          <span>Log Upload</span>
+        </a>
+        <a class="nav-item" href="./detection.html">
+          <span class="icon-svg" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 3.2 18.4 5.8v5.8c0 4.2-2.6 7.9-6.4 9.5-3.8-1.6-6.4-5.3-6.4-9.5V5.8L12 3.2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></path>
+              <path d="M12 7.2v10.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
+            </svg>
+          </span>
+          <span>Detection Controls</span>
+        </a>
+        <a class="nav-item" href="./alerts.html">
+          <span class="icon-svg" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 4.2 20 18H4L12 4.2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></path>
+              <path d="M12 9.5v4.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
+              <circle cx="12" cy="16.8" r="1" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span>Alerts</span>
+        </a>
+        <a class="nav-item" href="./settings.html">
+          <span class="icon-svg" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M19.14 12.94a7.86 7.86 0 0 0 .05-.94 7.86 7.86 0 0 0-.05-.94l2.03-1.58a.5.5 0 0 0 .12-.63l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7.28 7.28 0 0 0-1.63-.94l-.36-2.54a.5.5 0 0 0-.5-.42H10.1a.5.5 0 0 0-.5.42l-.36 2.54c-.58.22-1.13.53-1.63.94l-2.39-.96a.5.5 0 0 0-.6.22L2.7 8.85a.5.5 0 0 0 .12.63l2.03 1.58a7.86 7.86 0 0 0-.05.94 7.86 7.86 0 0 0 .05.94L2.82 14.52a.5.5 0 0 0-.12.63l1.92 3.32a.5.5 0 0 0 .6.22l2.39-.96c.5.41 1.05.72 1.63.94l.36 2.54a.5.5 0 0 0 .5.42h3.8a.5.5 0 0 0 .5-.42l.36-2.54c.58-.22 1.13-.53 1.63-.94l2.39.96a.5.5 0 0 0 .6-.22l1.92-3.32a.5.5 0 0 0-.12-.63l-2.03-1.58ZM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path>
+            </svg>
+          </span>
+          <span>Settings</span>
+        </a>
+      </nav>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-button" type="button" aria-label="Open navigation">
+            <span class="hamburger"></span>
+          </button>
+        </div>
+
+        <div class="topbar-right">
+          <button class="icon-button" type="button" aria-label="Notifications">
+            <span class="icon-svg" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M15 17h5l-1.4-1.6a2 2 0 0 1-.5-1.3V11a6 6 0 1 0-12 0v3.1a2 2 0 0 1-.5 1.3L4 17h11Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M10 19a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
+              </svg>
+            </span>
+          </button>
+          <div class="topbar-divider"></div>
+          <button class="icon-button" type="button" aria-label="Logout" id="logoutButton">
+            <span class="icon-svg" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"></circle>
+                <path d="M5 19.2c1.6-3.2 4.2-4.8 7-4.8s5.4 1.6 7 4.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
+              </svg>
+            </span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="page-header">
+          <h1>Upload Activity Logs</h1>
+          <p>Upload CSV logs for analysis</p>
+        </section>
+
+        <section class="upload-grid">
+          <div class="panel upload-panel">
+            <div class="dropzone" id="dropzone">
+              <div class="dropzone-icon">
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                  <path d="M20 49h23.5c8 0 14.5-6.1 14.5-13.6 0-6.9-5.4-12.6-12.4-13.4C43.5 14.7 38 10 31.4 10c-8.3 0-15 7-15 15.6v.6C9.9 27 5 32.3 5 38.6 5 44.4 9.8 49 15.8 49H20Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <path d="M32 39V24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path>
+                  <path d="m25.5 30 6.5-6.5 6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </div>
+              <p class="dropzone-title">Drag &amp; drop files here, <span>or</span></p>
+              <button type="button" class="browse-button" id="browseButton">Browse Files</button>
+              <p class="dropzone-meta">CSV only &nbsp;&middot;&nbsp; Up to 100MB</p>
+              <input type="file" id="fileInput" accept=".csv" hidden />
+            </div>
+          </div>
+
+          <aside class="panel validation-panel">
+            <h2>Validation</h2>
+            <div class="panel-divider"></div>
+            <ul class="validation-list">
+              <li id="ruleSchema" class="validation-item">
+                <span class="checkmark"></span>
+                <span>Schema Valid</span>
+              </li>
+              <li id="ruleFields" class="validation-item">
+                <span class="checkmark"></span>
+                <span>Required fields present</span>
+              </li>
+              <li id="ruleNormalization" class="validation-item">
+                <span class="checkmark"></span>
+                <span>Normalization ready</span>
+              </li>
+            </ul>
+
+            <p class="validation-hint" id="validationHint">Select a CSV file to prepare the upload.</p>
+            <p class="validation-source" id="validationSource"></p>
+
+            <div class="panel-actions">
+              <button type="button" class="action-primary" id="uploadButton" disabled>Upload</button>
+              <button type="button" class="action-secondary" id="cancelButton">Cancel</button>
+            </div>
+          </aside>
+        </section>
+
+        <section class="history-section">
+          <h2>Upload History</h2>
+          <div class="panel history-panel">
+            <table class="history-table">
+              <thead>
+                <tr>
+                  <th>File Name</th>
+                  <th>Source Type</th>
+                  <th>Uploaded By</th>
+                  <th>Timestamp</th>
+                  <th>Status</th>
+                  <th class="thin-col"></th>
+                </tr>
+              </thead>
+              <tbody id="historyTableBody">
+                <tr>
+                  <td colspan="6" class="empty-row">Loading upload history...</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="table-footer">
+              <div class="pager-left">
+                <button type="button" class="pager-button" id="prevPageBtn" aria-label="Previous page">&#8249;</button>
+                <button type="button" class="pager-button" id="nextPageBtn" aria-label="Next page">&#8250;</button>
+                <span id="tableCount">0-0 of 0</span>
+              </div>
+              <div class="pager-right">
+                <span id="tablePage">1-0 of 0</span>
+                <button type="button" class="pager-button" id="prevMirrorBtn" aria-label="Previous page">&#8249;</button>
+                <button type="button" class="pager-button" id="nextMirrorBtn" aria-label="Next page">&#8250;</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="dashboard.js?v=2"></script>
+</body>
+</html>

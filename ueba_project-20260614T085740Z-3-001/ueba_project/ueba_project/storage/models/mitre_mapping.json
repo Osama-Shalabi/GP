@@ -1,0 +1,102 @@
+{
+  "file_copies_total": {
+    "tactic": "Exfiltration",
+    "technique_id": "T1052",
+    "technique": "Exfiltration Over Physical Medium"
+  },
+  "file_sensitive_copies": {
+    "tactic": "Exfiltration",
+    "technique_id": "T1052",
+    "technique": "Exfiltration Over Physical Medium \u2014 Sensitive Files"
+  },
+  "file_after_hours": {
+    "tactic": "Exfiltration",
+    "technique_id": "T1052",
+    "technique": "Exfiltration Over Physical Medium (After Hours)"
+  },
+  "usb_connects": {
+    "tactic": "Exfiltration",
+    "technique_id": "T1052.001",
+    "technique": "Exfiltration Over USB"
+  },
+  "usb_after_hours": {
+    "tactic": "Exfiltration",
+    "technique_id": "T1052.001",
+    "technique": "Exfiltration Over USB (After Hours)"
+  },
+  "http_leak_site": {
+    "tactic": "Exfiltration",
+    "technique_id": "T1567",
+    "technique": "Exfiltration Over Web Service"
+  },
+  "emails_external": {
+    "tactic": "Exfiltration",
+    "technique_id": "T1048",
+    "technique": "Exfiltration Over Alternative Protocol \u2014 Email"
+  },
+  "email_size_total": {
+    "tactic": "Exfiltration",
+    "technique_id": "T1048",
+    "technique": "Exfiltration Over Alternative Protocol \u2014 Large Email"
+  },
+  "emails_with_attachment": {
+    "tactic": "Exfiltration",
+    "technique_id": "T1048",
+    "technique": "Exfiltration \u2014 Email Attachments"
+  },
+  "after_hours_logons": {
+    "tactic": "Persistence",
+    "technique_id": "T1078",
+    "technique": "Valid Accounts \u2014 After Hours"
+  },
+  "total_after_hours": {
+    "tactic": "Persistence",
+    "technique_id": "T1078",
+    "technique": "Valid Accounts \u2014 Sustained After-Hours Activity"
+  },
+  "weekend_logon": {
+    "tactic": "Persistence",
+    "technique_id": "T1078",
+    "technique": "Valid Accounts \u2014 Weekend Access"
+  },
+  "unique_pcs_used": {
+    "tactic": "Lateral Movement",
+    "technique_id": "T1021",
+    "technique": "Remote Services \u2014 Cross-Machine Logon"
+  },
+  "http_hack": {
+    "tactic": "Initial Access",
+    "technique_id": "T1190",
+    "technique": "Exploit Public-Facing Application / Hacking Research"
+  },
+  "http_job_search": {
+    "tactic": "Impact",
+    "technique_id": "T1531",
+    "technique": "Account Access Removal \u2014 Pre-Departure Indicators"
+  },
+  "logon_count": {
+    "tactic": "Discovery",
+    "technique_id": "T1078",
+    "technique": "Valid Accounts \u2014 Abnormal Logon Frequency"
+  },
+  "logon_hour_mean": {
+    "tactic": "Persistence",
+    "technique_id": "T1078",
+    "technique": "Valid Accounts \u2014 Unusual Logon Hours"
+  },
+  "exfil_risk_score": {
+    "tactic": "Exfiltration",
+    "technique_id": "T1030",
+    "technique": "Data Transfer Size Limits \u2014 Composite Exfil Indicator"
+  },
+  "http_after_hours": {
+    "tactic": "Collection",
+    "technique_id": "T1213",
+    "technique": "Data from Information Repositories (After Hours)"
+  },
+  "email_after_hours": {
+    "tactic": "Exfiltration",
+    "technique_id": "T1048",
+    "technique": "Exfiltration Over Alternative Protocol (After Hours)"
+  }
+}

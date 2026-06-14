@@ -1,0 +1,36 @@
+{
+  "two_stage_filter": {
+    "min_evidence_rules": 2,
+    "rules": [
+      "ev_usb_spike",
+      "ev_afterhours_active",
+      "ev_sensitive_files",
+      "ev_external_email",
+      "ev_job_search",
+      "ev_cross_machine"
+    ],
+    "stage1_threshold": 0.4128256513026052,
+    "fp_reduction_pct": 77.6,
+    "recall_retention_pct": 41.5
+  },
+  "lof_novelty": true,
+  "lof_score_raw_min": 0.8738461557272383,
+  "lof_score_raw_max": 10579299.226104151,
+  "lof_n_neighbors": 20,
+  "lof_contamination": 0.12,
+  "lof_metric": "euclidean",
+  "lof_can_score_new_data": true,
+  "ensemble_ens_min": 5.745426314225365e-09,
+  "ensemble_ens_max": 0.7031526154095006,
+  "last_updated": "2026-04-19T18:52:43.389549Z",
+  "lof_retrain_reason": "Retrained with novelty=True. novelty=False could not call score_samples() on unseen data. All hyperparameters unchanged.",
+  "alert_threshold": 0.4128256513026052,
+  "threshold_strategy": "F1-optimal",
+  "threshold_rationale": "F1-optimal threshold. In UEBA, FN cost >> FP cost. Catches 41/59 (69.5%) malicious days. FP burden managed via risk-score ranking on dashboard.",
+  "severity_tiers": {
+    "CRITICAL": 0.85,
+    "HIGH": 0.7,
+    "MEDIUM": 0.4128256513026052,
+    "LOW": 0.2
+  }
+}
